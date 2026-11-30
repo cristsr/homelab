@@ -53,6 +53,13 @@ spec:
               set -eu
               export HOME=/home/coder
               mkdir -p "$HOME/.local/bin"
+              # The terminal opens a login shell that resets PATH, and the claim
+              # masks the image's skeleton rc files, so the PATH set on the
+              # container never reaches it.
+              for rc in "$HOME/.bashrc" "$HOME/.profile"; do
+                grep -qs '\.local/bin' "$rc" \
+                  || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$rc"
+              done
               if [ ! -x "$HOME/.local/bin/arduino-cli" ]; then
                 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh \
                   | BINDIR="$HOME/.local/bin" sh
