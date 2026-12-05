@@ -45,7 +45,7 @@ spec:
         # Idempotent: the version marker and the core live on the claim, so a
         # restart skips the downloads.
         - name: toolchain
-          image: codercom/code-server:4.96.4
+          image: codercom/code-server:4.146.0
           command:
             - sh
             - -c
@@ -80,7 +80,7 @@ spec:
               memory: 1Gi
       containers:
         - name: code-server
-          image: codercom/code-server:4.96.4
+          image: codercom/code-server:4.146.0
           args:
             - --bind-addr=0.0.0.0:8080
             - --disable-telemetry
