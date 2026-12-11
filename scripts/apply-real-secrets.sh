@@ -104,11 +104,6 @@ set_field workloads/kaneo/secrets.sops.yaml \
 set_field workloads/kaneo/secrets.sops.yaml \
   '["spec"]["secretTemplates"][0]["stringData"]["auth-secret"]' "$(get KANEO_AUTH_SECRET)"
 
-# --- workloads/arduino-sandbox/secrets.sops.yaml ---
-# code-server takes an argon2 hash, not the plaintext password.
-set_field workloads/arduino-sandbox/secrets.sops.yaml \
-  '["spec"]["secretTemplates"][0]["stringData"]["hashed-password"]' "$(get ARDUINO_SANDBOX_HASHED_PASSWORD)"
-
 # --- workloads/nexus/secrets.sops.yaml ---
 set_field workloads/nexus/secrets.sops.yaml \
   '["spec"]["secretTemplates"][0]["stringData"]["mongo-uri"]' "$(get NEXUS_MONGO_URI)"
