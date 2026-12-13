@@ -27,6 +27,28 @@ spec:
           image: linuxserver/sonarr:4.0.20.3014-ls325
           ports:
             - containerPort: 8989
+          # The host powers off every night, so RSS misses what gets published
+          # meanwhile. On every start, search the missing episodes that aired in
+          # the last 3 days. Backgrounded: a blocking hook would keep the pod
+          # out of Ready.
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - /bin/sh
+                  - -c
+                  - |
+                    (
+                      KEY=$(sed -n 's:.*<ApiKey>\(.*\)</ApiKey>.*:\1:p' /config/config.xml)
+                      API=http://localhost:8989/api/v3
+                      until curl -sf localhost:8989/ping && curl -sf http://prowlarr:9696/ping; do sleep 10; done
+                      SINCE=$(date -u -d "3 days ago" +%Y-%m-%dT%H:%M:%SZ)
+                      IDS=$(curl -sf -H "X-Api-Key: $KEY" "$API/wanted/missing?monitored=true&pageSize=100&sortKey=episodes.airDateUtc&sortDirection=descending" |
+                        jq -c --arg since "$SINCE" '[.records[] | select(.airDateUtc >= $since) | .id]')
+                      echo "startup search, episode ids: $IDS"
+                      [ "$IDS" = "[]" ] || curl -sf -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+                        -d "{\"name\":\"EpisodeSearch\",\"episodeIds\":$IDS}" "$API/command"
+                    ) >/proc/1/fd/1 2>&1 &
           volumeMounts:
             - name: config
               mountPath: /config
