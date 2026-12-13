@@ -134,8 +134,8 @@ spec:
             runAsGroup: 1000
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:8.8.1
-              args: ["sync"]
+              image: ghcr.io/recyclarr/recyclarr:9.1.0
+              args: ["recyclarr", "sync"]
               envFrom:
                 - secretRef:
                     name: recyclarr-api-keys
