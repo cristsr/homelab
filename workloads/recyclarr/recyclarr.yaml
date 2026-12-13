@@ -135,7 +135,7 @@ spec:
           containers:
             - name: recyclarr
               image: ghcr.io/recyclarr/recyclarr:9.1.0
-              args: ["sync"]
+              args: ["recyclarr", "sync"]
               envFrom:
                 - secretRef:
                     name: recyclarr-api-keys
