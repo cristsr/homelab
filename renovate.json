@@ -3,8 +3,18 @@
   "extends": ["config:recommended"],
   "kubernetes": { "managerFilePatterns": ["/^(workloads|platform)/.+[.]ya?ml$/"] },
   "argocd": { "managerFilePatterns": ["/^gitops/.+[.]ya?ml$/"] },
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
   "packageRules": [
     { "matchUpdateTypes": ["minor", "patch"], "groupName": "minor-patch" },
+    {
+      "description": "n8n publishes its beta line with plain x.y.z image tags; only the GitHub release says whether it is a pre-release, so take versions from there",
+      "matchPackageNames": ["n8nio/n8n"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "n8n-io/n8n",
+      "extractVersion": "^n8n@(?<version>.+)$",
+      "versioning": "semver"
+    },
     {
       "description": "talos 0.12 generates KubeNetworkConfig/KubeProxyConfig/UnattendedInstallConfig documents that conflict with our v1alpha1 patches in terraform/infra/talos.tf; migrate the patches first",
       "matchPackageNames": ["siderolabs/talos"],
