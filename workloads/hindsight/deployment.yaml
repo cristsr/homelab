@@ -28,7 +28,8 @@ spec:
               value: "openrouter"
             # Fact extraction and consolidation run on every session write-back, so
             # this is the cost driver (claude-haiku-4-5 burned 5 USD / 5.5M tokens in
-            # half a day). gpt-oss-120b is ~25x cheaper ($0.037/$0.17 per M tokens);
+            # half a day). gpt-oss-120b is ~12x cheaper ($0.09/$0.36 per M tokens on
+            # OpenRouter, checked 2026-12-18);
             # the LLM can be swapped freely (only the embedding model is locked to the
             # DB dimension).
             - name: HINDSIGHT_API_LLM_MODEL
