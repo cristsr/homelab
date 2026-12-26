@@ -2,7 +2,7 @@ resource "helm_release" "cilium" {
   name       = "cilium"
   repository = "https://helm.cilium.io"
   chart      = "cilium"
-  version    = "1.20.5"
+  version    = "1.20.6"
   namespace  = "kube-system"
 
   values = [
@@ -21,7 +21,7 @@ resource "helm_release" "argocd" {
   name             = "argocd"
   repository       = "https://argoproj.github.io/argo-helm"
   chart            = "argo-cd"
-  version          = "10.18.0"
+  version          = "10.20.13"
   namespace        = "argocd"
   create_namespace = true
 
