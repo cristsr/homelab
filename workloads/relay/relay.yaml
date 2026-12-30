@@ -27,7 +27,7 @@ spec:
           # Holds only the dependencies; the script comes from the ConfigMap.
           # Bumped by hand with the workflow when requirements.txt changes,
           # because Renovate skips ghcr.io/cristsr.
-          image: ghcr.io/cristsr/autosubtitle-base:1.0.0
+          image: ghcr.io/cristsr/autosubtitle-base:1.0.1
           workingDir: /app
           command: ["uvicorn", "worker:app", "--host", "0.0.0.0", "--port", "8080"]
           ports:
@@ -119,7 +119,7 @@ spec:
             runAsGroup: 911
           containers:
             - name: call
-              image: ghcr.io/cristsr/autosubtitle-base:1.0.0
+              image: ghcr.io/cristsr/autosubtitle-base:1.0.1
               command:
                 - python
                 - -c
