@@ -34,4 +34,4 @@ jobs:
         with:
           context: workloads/relay
           push: true
-          tags: ghcr.io/cristsr/autosubtitle-base:1.0.0
+          tags: ghcr.io/cristsr/autosubtitle-base:1.0.1

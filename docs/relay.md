@@ -32,7 +32,7 @@ The app never touches the media files and never calls Lingarr itself; Bazarr doe
 ## Rollout order
 
 1. Merge the branch to `master`. ArgoCD syncs the `relay` Application on its own, so the pod will fail to start until steps 3 and 4 are done; it recovers by itself afterwards.
-2. The workflow `Autosubtitle image` builds and pushes `ghcr.io/cristsr/autosubtitle-base:1.0.0`.
+2. The workflow `Autosubtitle image` builds and pushes `ghcr.io/cristsr/autosubtitle-base:1.0.1`.
 3. Make that package public once, in the GitHub package settings of `autosubtitle-base`. Until then the pod fails with `ImagePullBackOff`.
 4. Load `BAZARR_API_KEY` and `REDIS_PASSWORD` with `scripts/apply-real-secrets.sh <answers-file>` and commit the updated `workloads/media/secrets.sops.yaml`. The template is committed with the placeholder `replace-me` in both values.
 5. ArgoCD syncs the `relay` Application (wave 10, after `media`, whose `SopsSecret` creates the secret it reads).

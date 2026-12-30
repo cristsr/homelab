@@ -16,3 +16,8 @@ service:
 
 ingress:
   enabled: false
+
+# Chart 0.47 no longer creates the binding by default, and ArgoCD renders with
+# `helm template`, so pruning would drop the one the UI token relies on.
+clusterRoleBinding:
+  create: true
