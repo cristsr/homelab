@@ -100,7 +100,7 @@
           community.postgresql.postgresql_user:
             name: "{{ sonarqube_db_username }}"
             password: "{{ sonarqube_db_password }}"
-            db: postgres
+            login_db: postgres
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
@@ -117,7 +117,7 @@
           community.postgresql.postgresql_user:
             name: "{{ n8n_db_username }}"
             password: "{{ n8n_db_password }}"
-            db: postgres
+            login_db: postgres
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
@@ -134,7 +134,7 @@
           community.postgresql.postgresql_user:
             name: "{{ firefly_db_username }}"
             password: "{{ firefly_db_password }}"
-            db: postgres
+            login_db: postgres
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
@@ -151,7 +151,7 @@
           community.postgresql.postgresql_user:
             name: "{{ hindsight_db_username }}"
             password: "{{ hindsight_db_password }}"
-            db: postgres
+            login_db: postgres
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
@@ -168,7 +168,7 @@
           community.postgresql.postgresql_user:
             name: "{{ kaneo_db_username }}"
             password: "{{ kaneo_db_password }}"
-            db: postgres
+            login_db: postgres
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
@@ -185,7 +185,7 @@
         - name: Enable the pgvector extension in the hindsight database
           community.postgresql.postgresql_ext:
             name: vector
-            db: hindsight
+            login_db: hindsight
             login_user: "{{ postgresql_app_username }}"
             login_password: "{{ postgresql_app_password }}"
             login_host: localhost
