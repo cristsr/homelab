@@ -134,7 +134,7 @@ spec:
             runAsGroup: 1000
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:9.3.0
+              image: ghcr.io/recyclarr/recyclarr:9.4.0
               args: ["recyclarr", "sync"]
               envFrom:
                 - secretRef:
